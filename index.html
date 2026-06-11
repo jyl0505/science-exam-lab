@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>科学会考互动答题实验室</title>
+    <link rel="stylesheet" href="./styles.css?v=20260607-hotspot-numbers" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="side-nav" aria-label="答题章节">
+        <div class="brand-mark">
+          <span class="brand-dot"></span>
+          <div>
+            <strong>科学会考</strong>
+            <small>互动答题实验室</small>
+          </div>
+        </div>
+        <button class="nav-item active" data-target="mission">任务总览</button>
+        <button class="nav-item" data-target="lab-rules">实验操作</button>
+        <button class="nav-item" data-target="microscope">显微镜</button>
+        <button class="nav-item" data-target="photosynthesis">光合作用</button>
+        <button class="nav-item" data-target="concepts">核心概念</button>
+        <button class="nav-item" data-target="human">人体健康</button>
+        <button class="nav-item" data-target="space">天文航天</button>
+        <button class="nav-item" data-target="carbon">能源环境</button>
+        <button class="nav-item" data-target="engineering">工程能量</button>
+        <button class="nav-item" data-target="mistakes">易错挑战</button>
+      </aside>
+
+      <main>
+        <section id="mission" class="hero section active">
+          <div class="hero-copy">
+            <p class="eyebrow">考前 3 页纸互动版</p>
+            <h1>把科学知识变成一间会回应你的实验室</h1>
+            <p class="lead">
+              重点训练实验操作、显微镜、光合作用大题。每答对一关，能量条会前进；答错会进入错题本，方便最后复盘。
+            </p>
+            <div class="hero-actions">
+              <button class="primary-action" data-jump="lab-rules">开始实验操作</button>
+              <button class="ghost-action" data-jump="photosynthesis">直达重点大题</button>
+            </div>
+            <div class="learning-map" aria-label="考点地图">
+              <button data-jump="concepts"><strong>细胞 & 热传递</strong><span>原有重点，继续保留</span></button>
+              <button data-jump="human"><strong>人体健康</strong><span>小肠、眼球、营养、生殖</span></button>
+              <button data-jump="space"><strong>天文航天</strong><span>太阳系、火星、火星车</span></button>
+              <button data-jump="carbon"><strong>能源环境</strong><span>碳中和、能源分类、图表</span></button>
+              <button data-jump="engineering"><strong>工程能量</strong><span>声音、电学、测试优化</span></button>
+            </div>
+          </div>
+          <div class="lab-stage" aria-hidden="true">
+            <img class="hero-art" src="./assets/science-lab-hero.png" alt="" />
+            <div class="beaker beaker-a"><span></span></div>
+            <div class="beaker beaker-b"><span></span></div>
+            <div class="scope-illustration">
+              <div class="scope-eye"></div>
+              <div class="scope-body"></div>
+              <div class="scope-base"></div>
+            </div>
+            <div class="floating-card card-one">变量</div>
+            <div class="floating-card card-two">对照</div>
+            <div class="floating-card card-three">结论</div>
+          </div>
+        </section>
+
+        <div class="score-strip" aria-live="polite">
+          <div>
+            <span class="score-label">实验能量</span>
+            <strong id="scoreText">0 / 100</strong>
+          </div>
+          <div class="progress-track">
+            <div id="scoreBar" class="progress-bar"></div>
+          </div>
+          <button id="resetBtn" class="small-button">重置</button>
+        </div>
+
+        <section id="lab-rules" class="section">
+          <div class="section-head">
+            <p class="eyebrow">重点一：实验操作 7 大规范</p>
+            <h2>判断实验动作是否安全</h2>
+            <p>点击每个实验情境，选择正确做法。答对后试剂瓶会亮起，答错会进入错题本。</p>
+          </div>
+          <figure class="generated-visual">
+            <img src="./assets/lab-safety-rules.png" alt="实验操作七大规范生成图" />
+            <figcaption>
+              <strong>看图抓考点：</strong>瓶塞、标签、酒精灯、量筒读数、滴管、扇闻法、温度计位置。
+            </figcaption>
+          </figure>
+          <div id="labRuleGrid" class="challenge-grid"></div>
+        </section>
+
+        <section id="microscope" class="section">
+          <div class="section-head">
+            <p class="eyebrow">重点二：显微镜 3 大考点</p>
+            <h2>把物像调到中央，再调清楚</h2>
+            <p>显微镜题最容易送分：倍数相乘、物像同向移动、先粗后细。</p>
+          </div>
+          <figure class="generated-visual">
+            <img src="./assets/microscope-exam-points.png" alt="显微镜三大考点生成图" />
+            <figcaption>
+              <strong>看图抓考点：</strong>目镜 × 物镜、物像在哪玻片往哪移、先粗准焦再细准焦。
+            </figcaption>
+          </figure>
+          <div class="microscope-layout">
+            <div class="interactive-panel">
+              <h3>放大倍数计算</h3>
+              <div id="lensQuiz" class="lens-quiz"></div>
+            </div>
+            <div class="interactive-panel scope-game">
+              <h3>物像移动小实验</h3>
+              <div class="slide-field">
+                <div id="specimen" class="specimen"></div>
+                <div class="crosshair"></div>
+              </div>
+              <p id="movePrompt" class="hint-line">物像在右上角，玻片应该往哪里移？</p>
+              <div class="move-pad">
+                <button data-move="left-up">左上</button>
+                <button data-move="up">上</button>
+                <button data-move="right-up">右上</button>
+                <button data-move="left">左</button>
+                <button data-move="center">中央</button>
+                <button data-move="right">右</button>
+                <button data-move="left-down">左下</button>
+                <button data-move="down">下</button>
+                <button data-move="right-down">右下</button>
+              </div>
+            </div>
+            <div class="interactive-panel">
+              <h3>调焦顺序</h3>
+              <div id="focusSteps" class="step-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="photosynthesis" class="section">
+          <div class="section-head">
+            <p class="eyebrow">重点三：光合作用实验大题</p>
+            <h2>按"暗、光、摘、脱、漂、碘、观"跑一遍实验</h2>
+            <p>这是必拿分大题：顺序、目的、变量、结论都要会写。</p>
+          </div>
+          <div class="photo-lab">
+            <div class="plant-scene">
+              <div id="leaf" class="leaf">
+                <span class="leaf-vein"></span>
+              </div>
+              <div class="lamp"></div>
+              <div id="iodineDrop" class="iodine-drop"></div>
+            </div>
+            <div>
+              <h3>实验步骤排序</h3>
+              <p class="hint-line">点击正确的下一步。每步答对，叶片会发生变化。</p>
+              <div id="photoSteps" class="step-options"></div>
+              <div id="photoFeedback" class="feedback-box">等待你开始实验。</div>
+            </div>
+          </div>
+          <div class="variable-zone">
+            <h3>变量判断训练</h3>
+            <div id="variableCards" class="variable-grid"></div>
+          </div>
+          <div class="geranium-lab">
+            <div class="section-head compact-head">
+              <p class="eyebrow">重点实验：银边天竺葵</p>
+              <h2>看懂"叶绿素、光、淀粉"三者关系</h2>
+              <p>这类题经常考：银边没有叶绿素，遮光没有光照，滴碘液后只有"有叶绿素且见光"的部分变蓝。</p>
+            </div>
+            <figure class="generated-visual visual-focus">
+              <img src="./assets/geranium-experiment-full.png" alt="银边天竺葵光合作用实验完整流程生成图" />
+              <figcaption>
+                <strong>一张图背下来：</strong>暗处理消耗原有淀粉；遮光验证光；银边验证叶绿素；隔水脱色防酒精燃烧；碘液检验淀粉。
+              </figcaption>
+            </figure>
+            <div class="cinema-strip" aria-label="银边天竺葵实验镜头">
+              <button class="frame-chip active" data-frame="intro">镜头 1 认植物</button>
+              <button class="frame-chip" data-frame="control">镜头 2 找对照</button>
+              <button class="frame-chip" data-frame="iodine">镜头 3 看现象</button>
+              <button class="frame-chip" data-frame="answer">镜头 4 写答案</button>
+            </div>
+            <div class="geranium-grid">
+              <div class="geranium-stage">
+                <div class="status-tags">
+                  <span id="darkStatus">未暗处理</span>
+                  <span id="lightStatus">未光照</span>
+                  <span id="iodineStatus">未滴碘</span>
+                </div>
+                <div id="geraniumLeaf" class="geranium-leaf" aria-label="银边天竺葵叶片示意图">
+                  <canvas id="starchCanvas" width="720" height="420" aria-hidden="true"></canvas>
+                  <span class="sun-beam beam-one"></span>
+                  <span class="sun-beam beam-two"></span>
+                  <span class="iodine-pipette"></span>
+                  <span class="leaf-edge edge-left">银边</span>
+                  <span class="leaf-center">绿色部分</span>
+                  <span class="leaf-edge edge-right">银边</span>
+                  <span id="blackCard" class="black-card">遮光</span>
+                  <span class="callout callout-chlorophyll">叶绿素工厂</span>
+                  <span class="callout callout-starch">淀粉出现</span>
+                </div>
+                <div class="legend-row">
+                  <span><i class="legend green"></i> 有叶绿素</span>
+                  <span><i class="legend pale"></i> 无叶绿素</span>
+                  <span><i class="legend black"></i> 遮光</span>
+                  <span><i class="legend blue"></i> 遇碘变蓝</span>
+                </div>
+                <div class="experiment-controls">
+                  <button id="darkBtn">1 暗处理</button>
+                  <button id="lightBtn">2 光照</button>
+                  <button id="iodineBtn">3 滴碘观察</button>
+                  <button id="playGeranium">播放实验</button>
+                  <button id="geraniumReset">重来</button>
+                </div>
+                <div class="timeline-track" aria-label="实验动画时间轴">
+                  <span id="timelineFill"></span>
+                </div>
+              </div>
+              <div class="geranium-board">
+                <h3>实验结论推理板</h3>
+                <div id="geraniumInference" class="inference-box">
+                  先按左侧按钮完成实验，再回答下面问题。
+                </div>
+                <div class="answer-template">
+                  <div class="template-head">
+                    <strong>标准答案句式</strong>
+                    <small>不是手填题。先按左边步骤做实验，这里会一步步补全。</small>
+                  </div>
+                  <div class="template-slots" aria-label="光合作用实验标准答案句式">
+                    <div class="slot-row">
+                      <span class="slot-label">变量</span>
+                      <p>甲乙形成对照，变量是 <span id="templateVariable" class="answer-slot is-empty">等待实验</span>；其他条件相同。</p>
+                    </div>
+                    <div class="slot-row">
+                      <span class="slot-label">现象</span>
+                      <p><span id="templatePhenomenon" class="answer-slot is-empty">等待观察</span> 变蓝，说明有淀粉生成。</p>
+                    </div>
+                    <div class="slot-row">
+                      <span class="slot-label">结论</span>
+                      <p><span id="templateConclusion" class="answer-slot is-empty">等待结论</span></p>
+                    </div>
+                  </div>
+                </div>
+                <div id="geraniumQuiz" class="quiz-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="concepts" class="section">
+          <div class="section-head">
+            <p class="eyebrow">核心概念速记</p>
+            <h2>选择题快问快答</h2>
+            <p>细胞结构、能量转化、热传递、能源、生殖发育、传染病预防。</p>
+          </div>
+          <div class="concept-focus">
+            <article class="concept-module">
+              <figure class="generated-visual">
+                <img src="./assets/cell-comparison.png" alt="动植物细胞区别生成图" />
+                <figcaption>
+                  <strong>一句话记：</strong>植物有"壁、泡、叶"，动物没有这三样。
+                </figcaption>
+              </figure>
+              <div class="concept-board">
+                <h3>动植物细胞区别</h3>
+                <div class="memory-grid">
+                  <span>细胞壁：保护支持</span>
+                  <span>液泡：储存水分糖分</span>
+                  <span>叶绿体：光合作用</span>
+                  <span>细胞膜：控制进出</span>
+                  <span>细胞核：遗传控制中心</span>
+                  <span>细胞质：生命活动场所</span>
+                </div>
+                <div id="cellQuiz" class="quiz-list"></div>
+              </div>
+            </article>
+
+            <article class="concept-module">
+              <figure class="generated-visual">
+                <img src="./assets/heat-transfer-methods.png" alt="热传递三方式生成图" />
+                <figcaption>
+                  <strong>一句话记：</strong>传导靠接触，对流靠流体循环，辐射不需要介质。
+                </figcaption>
+              </figure>
+              <div class="concept-board">
+                <h3>热传递三方式</h3>
+                <div class="heat-switcher" aria-label="热传递方式说明">
+                  <button class="heat-tab active" data-heat="conduction">传导</button>
+                  <button class="heat-tab" data-heat="convection">对流</button>
+                  <button class="heat-tab" data-heat="radiation">辐射</button>
+                </div>
+                <div id="heatExplain" class="inference-box">
+                  <strong>传导：</strong>固体直接接触，高温传向低温。例子：铁锅烫手、暖水袋。
+                </div>
+                <div id="heatQuiz" class="quiz-list"></div>
+              </div>
+            </article>
+          </div>
+          <div id="conceptQuiz" class="quiz-list"></div>
+        </section>
+
+        <section id="human" class="section">
+          <div class="section-head">
+            <p class="eyebrow">综合模块一：人体健康</p>
+            <h2>一个知识点一张卡：结构对应功能</h2>
+            <p>2025 卷考到小肠绒毛、眼球结构、营养检测、生殖发育。这里按"看图记一句话，再做题"的节奏来学。</p>
+          </div>
+          <article class="concept-module">
+            <figure class="generated-visual visual-motion">
+              <img src="./assets/human-health-systems.png" alt="人体健康系统考点生成图" />
+              <div class="image-lesson human-image-lesson" aria-label="人体健康图注释">
+                <button class="image-hotspot human-hotspot-villi" data-index="1" data-human-note="villi">小肠吸收</button>
+                <button class="image-hotspot human-hotspot-eye" data-index="2" data-human-note="eye">眼球结构</button>
+                <button class="image-hotspot human-hotspot-food" data-index="3" data-human-note="food">营养检测</button>
+                <button class="image-hotspot human-hotspot-life" data-index="4" data-human-note="life">新生命起点</button>
+              </div>
+              <div id="humanImageNote" class="image-note">
+                读图顺序：1 小肠吸收，2 眼球结构，3 营养检测，4 新生命起点。
+              </div>
+              <figcaption>
+                <strong>六年级友好图：</strong>用学习卡片表示小肠绒毛、眼球、营养和生殖发育，关键中文放在网页层。
+              </figcaption>
+            </figure>
+            <div class="concept-board">
+              <h3>人体健康考点卡</h3>
+              <div class="point-wall">
+                <div class="point-card">
+                  <span class="exam-tag">小肠绒毛</span>
+                  <strong>面积大、壁很薄，所以吸收快</strong>
+                  <p>会考常问：绒毛多有什么用？绒毛壁为什么薄？</p>
+                </div>
+                <div class="point-card">
+                  <span class="exam-tag">眼球结构</span>
+                  <strong>视网膜接收光，虹膜调瞳孔</strong>
+                  <p>先分清：瞳孔是孔，虹膜控制孔，视网膜接收光。</p>
+                </div>
+                <div class="point-card">
+                  <span class="exam-tag">营养检测</span>
+                  <strong>蛋白质：氢氧化钠 + 硫酸铜</strong>
+                  <p>淀粉才用碘液，二氧化碳才用澄清石灰水。</p>
+                </div>
+                <div class="point-card">
+                  <span class="exam-tag">生殖发育</span>
+                  <strong>新生命起点是受精卵</strong>
+                  <p>胎儿通过脐带与胎盘相连，获得氧气和营养。</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <div class="motion-card human-motion">
+            <div class="villi-track"><span></span><span></span><span></span><span></span></div>
+            <div class="eye-ray"></div>
+            <div class="growth-dots"><i></i><i></i><i></i><i></i></div>
+            <div class="motion-copy"><strong>动态记忆</strong><p>营养小球进入绒毛血管，光线落到视网膜，新生命从受精卵开始发育。</p></div>
+          </div>
+          <div id="humanQuiz" class="quiz-list"></div>
+        </section>
+
+        <section id="space" class="section">
+          <div class="section-head">
+            <p class="eyebrow">综合模块二：天文航天</p>
+            <h2>太阳系、火星和火星车一起复习</h2>
+            <p>会考喜欢把天文知识和工程系统放在同一道综合题里：先读行星数据，再判断火星车模块功能。</p>
+          </div>
+          <article class="concept-module">
+            <figure class="generated-visual visual-motion">
+              <img src="./assets/space-mars-rover.png" alt="太阳系与火星车考点生成图" />
+              <div class="image-lesson space-image-lesson" aria-label="天文航天图注释">
+                <button class="image-hotspot space-hotspot-sun" data-index="1" data-space-note="sun">太阳=恒星</button>
+                <button class="image-hotspot space-hotspot-earth" data-index="2" data-space-note="earth">地球第3</button>
+                <button class="image-hotspot space-hotspot-mars" data-index="3" data-space-note="mars">火星第4</button>
+                <button class="image-hotspot space-hotspot-rover" data-index="4" data-space-note="rover">火星车</button>
+              </div>
+              <div id="spaceImageNote" class="image-note">
+                读图顺序：1 太阳是恒星，2 地球第 3，3 火星第 4，4 火星车模块。
+              </div>
+              <figcaption>
+                <strong>看图抓考点：</strong>太阳是恒星；地球第 3，火星第 4；太阳能电池把光能转化为电能。
+              </figcaption>
+            </figure>
+            <div class="concept-board">
+              <h3>天文航天考点卡</h3>
+              <div class="point-wall">
+                <div class="point-card"><span class="exam-tag">太阳系</span><strong>水金地火木土天海</strong><p>地球第 3，火星第 4，火星在地球外侧。</p></div>
+                <div class="point-card"><span class="exam-tag">天文单位</span><strong>地球到太阳的平均距离</strong><p>别和"光年"混，光年是光一年走过的距离。</p></div>
+                <div class="point-card"><span class="exam-tag">火星条件</span><strong>看数据比较，不靠想象</strong><p>自转周期、温度等越接近地球，越适合讨论生命可能。</p></div>
+                <div class="point-card"><span class="exam-tag">火星车</span><strong>太阳能板供电，控制器像大脑</strong><p>传感器收信息，控制器发指令，电机让车运动。</p></div>
+              </div>
+            </div>
+          </article>
+          <div class="orbit-trainer">
+            <div class="orbit-brief">
+              <span class="exam-tag">互动目标</span>
+              <h3>把"水金地火木土天海"放进脑子里</h3>
+              <p>会考不要求背复杂天文学，最常问：太阳是不是恒星、地球第几、火星第几、1 个天文单位是什么。</p>
+              <div class="orbit-formula">
+                <strong>口诀</strong>
+                <span>水 金 地 火 木 土 天 海</span>
+              </div>
+            </div>
+            <div class="orbit-stage" aria-label="太阳系顺序互动轨道">
+              <div class="sun-node">
+                <span>太阳</span>
+                <small>恒星</small>
+              </div>
+              <div class="orbit-line"></div>
+              <div class="planet-row" id="planetRow"></div>
+            </div>
+            <div id="spaceExplain" class="inference-box orbit-result">
+              <strong>先点"地球"或"火星"：</strong>重点记住地球第 3、火星第 4。点其它行星可以顺着口诀复习。
+            </div>
+          </div>
+          <div id="spaceQuiz" class="quiz-list"></div>
+        </section>
+
+        <section id="carbon" class="section">
+          <div class="section-head">
+            <p class="eyebrow">综合模块三：能源环境</p>
+            <h2>看懂碳达峰、碳中和和能源结构图</h2>
+            <p>这类题通常文字多、图表多，但答案很稳：抓趋势、分清化石能源和新能源，再写生活建议。</p>
+          </div>
+          <article class="concept-module">
+            <figure class="generated-visual visual-motion">
+              <img src="./assets/carbon-energy-transition.png" alt="能源结构与碳中和考点生成图" />
+              <div class="image-lesson carbon-image-lesson" aria-label="能源图注释">
+                <button class="image-hotspot hotspot-fossil" data-index="1" data-carbon-note="fossil">化石能源</button>
+                <button class="image-hotspot hotspot-curve" data-index="2" data-carbon-note="curve">排放曲线</button>
+                <button class="image-hotspot hotspot-clean" data-index="3" data-carbon-note="clean">清洁能源</button>
+              </div>
+              <div id="carbonImageNote" class="image-note">
+                读图顺序：1 左边是化石能源，2 中间看排放趋势，3 右边是清洁能源。
+              </div>
+              <figcaption>
+                <strong>看图抓考点：</strong>化石能源排放二氧化碳；非化石能源占比上升，有利于碳中和。
+              </figcaption>
+            </figure>
+            <div class="concept-board">
+              <h3>能源环境考点卡</h3>
+              <div class="point-wall">
+                <div class="point-card"><span class="exam-tag">碳达峰</span><strong>先到最高点，再慢慢降</strong><p>看到曲线题，先找峰值和趋势。</p></div>
+                <div class="point-card"><span class="exam-tag">碳中和</span><strong>排放和吸收抵消，相对零排放</strong><p>不是完全不用能源，而是减排加吸收。</p></div>
+                <div class="point-card"><span class="exam-tag">能源分类</span><strong>煤、石油、天然气是化石能源</strong><p>风能、太阳能、水能更清洁。</p></div>
+                <div class="point-card"><span class="exam-tag">信息来源</span><strong>官网比自媒体更可靠</strong><p>研究能源问题，优先看国家机构或权威数据。</p></div>
+              </div>
+            </div>
+          </article>
+          <div class="carbon-lab">
+            <div class="carbon-curve" aria-label="碳达峰到碳中和曲线">
+              <div class="curve-title">
+                <strong>读图三步</strong>
+                <span>高排放 → 到峰值 → 慢慢降到相对零排放</span>
+              </div>
+              <span class="curve-line"></span>
+              <span class="curve-step step-now">现在：排放还高</span>
+              <span class="peak-dot">达峰</span>
+              <span class="zero-dot">中和</span>
+              <div class="curve-caption">
+                <p><strong>达峰：</strong>二氧化碳排放量到最高点后不再继续增长。</p>
+                <p><strong>中和：</strong>排出去的二氧化碳，被植树、技术等方式抵消，接近"净零"。</p>
+              </div>
+            </div>
+            <div class="energy-sorter">
+              <h3>能源分类快点</h3>
+              <div id="energyChips" class="answer-row"></div>
+              <div id="energyFeedback" class="feedback-box">点击能源，看它属于哪一类。</div>
+            </div>
+          </div>
+          <div id="carbonQuiz" class="quiz-list"></div>
+        </section>
+
+        <section id="engineering" class="section">
+          <div class="section-head">
+            <p class="eyebrow">综合模块四：工程、声音与能量</p>
+            <h2>用"证据和约束"解综合题</h2>
+            <p>这里补齐 2025 卷里容易被忽略的题：声音、电能耗电量、能量转化、材料选择、测试结果和优化建议。</p>
+          </div>
+          <article class="concept-module">
+            <figure class="generated-visual visual-motion">
+              <img src="./assets/energy-sound-engineering.png" alt="电学声音工程设计考点生成图" />
+              <div class="image-lesson engineering-image-lesson" aria-label="工程能量图注释">
+                <button class="image-hotspot eng-hotspot-kettle" data-index="1" data-eng-note="kettle">电能转热能</button>
+                <button class="image-hotspot eng-hotspot-sound" data-index="2" data-eng-note="sound">声音传播</button>
+                <button class="image-hotspot eng-hotspot-vacuum" data-index="3" data-eng-note="vacuum">真空不传声</button>
+                <button class="image-hotspot eng-hotspot-rover" data-index="4" data-eng-note="rover">工程测试</button>
+              </div>
+              <div id="engineeringImageNote" class="image-note">
+                读图顺序：1 电能转热能，2 声音传播，3 真空不传声，4 工程测试。
+              </div>
+              <figcaption>
+                <strong>看图抓考点：</strong>电热水壶是电能转热能；声音不能在真空中传播；工程优化要针对不达标项。
+              </figcaption>
+            </figure>
+            <div class="concept-board">
+              <h3>工程能量考点卡</h3>
+              <div class="point-wall">
+                <div class="point-card"><span class="exam-tag">能量转化</span><strong>电热水壶：电能 → 热能</strong><p>充电是电能转化学能，光合作用是光能转化学能。</p></div>
+                <div class="point-card"><span class="exam-tag">声音</span><strong>声音有能量，但真空不能传声</strong><p>声音由振动产生，传播需要介质。</p></div>
+                <div class="point-card"><span class="exam-tag">耗电量</span><strong>看功率 × 使用时间</strong><p>功率大但用得短，不一定最耗电。</p></div>
+                <div class="point-card"><span class="exam-tag">工程设计</span><strong>强韧、轻量、成本、测试达标</strong><p>优化建议必须对准失败项目。</p></div>
+              </div>
+            </div>
+          </article>
+          <div class="engineering-lab">
+            <div class="sound-demo">
+              <button id="soundToggle" class="primary-action">播放声音传播</button>
+              <div class="speaker">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="vacuum-wall">真空</div>
+              <p id="soundFeedback" class="hint-line">空气中能传播，真空中不能传播。</p>
+            </div>
+            <div class="rover-test">
+              <div class="test-head">
+                <h3>工程测试台</h3>
+                <span id="testBadge" class="test-badge">选择一项测试</span>
+              </div>
+              <p class="hint-line">会考思路：先看测试是否达标，再对"不达标项"提出改进。</p>
+              <div class="test-track">
+                <span class="track-label start">起点</span>
+                <span class="track-label finish">终点</span>
+                <span id="trackObstacle" class="track-obstacle"></span>
+                <span id="trackSlope" class="track-slope"></span>
+                <span id="roverDot"></span>
+              </div>
+              <div class="heat-switcher">
+                <button class="rover-btn" data-test="slope">爬坡</button>
+                <button class="rover-btn" data-test="obstacle">越障</button>
+                <button class="rover-btn" data-test="straight">走直线</button>
+              </div>
+              <div class="test-readout">
+                <div>
+                  <span class="readout-label">测试结果</span>
+                  <strong id="testResult">等待测试</strong>
+                </div>
+                <div>
+                  <span class="readout-label">优化方向</span>
+                  <strong id="testFix">先选择项目</strong>
+                </div>
+              </div>
+              <div id="roverFeedback" class="inference-box">选择测试项目，车会跑一遍；看它哪里不达标，再学习怎么写优化建议。</div>
+            </div>
+          </div>
+          <div id="engineeringQuiz" class="quiz-list"></div>
+        </section>
+
+        <section id="mistakes" class="section">
+          <div class="section-head">
+            <p class="eyebrow">最后一关：易错点</p>
+            <h2>把错误说法改正确</h2>
+            <p>这些就是考前最容易丢分的地方。答完后看错题本。</p>
+          </div>
+          <div id="mistakeQuiz" class="quiz-list"></div>
+          <div class="notebook">
+            <div class="notebook-head">
+              <h3>我的错题本</h3>
+              <button id="clearWrong" class="small-button">清空</button>
+            </div>
+            <div id="wrongBook" class="wrong-list">还没有错题，保持住。</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js?v=20260607-hotspot-numbers"></script>
+  </body>
+</html>
