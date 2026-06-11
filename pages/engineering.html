@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工程能量 - 科学会考互动答题实验室</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="side-nav" aria-label="答题章节">
+      <div class="brand-mark"><span class="brand-dot"></span><div><strong>科学会考</strong><small>互动答题实验室</small></div></div>
+      <a class="nav-item" href="../index.html">任务总览</a>
+      <a class="nav-item" href="lab-rules.html">实验操作</a>
+      <a class="nav-item" href="microscope.html">显微镜</a>
+      <a class="nav-item" href="photosynthesis.html">光合作用</a>
+      <a class="nav-item" href="concepts.html">核心概念</a>
+      <a class="nav-item" href="human.html">人体健康</a>
+      <a class="nav-item" href="space.html">天文航天</a>
+      <a class="nav-item" href="carbon.html">能源环境</a>
+      <a class="nav-item active" href="engineering.html">工程能量</a>
+      <a class="nav-item" href="mistakes.html">易错挑战</a>
+    </aside>
+
+    <main class="content">
+      <div class="score-strip" aria-live="polite">
+        <div><span class="score-label">实验能量</span><strong id="scoreText">0 / 100</strong></div>
+        <div class="progress-track"><div id="scoreBar" class="progress-bar"></div></div>
+        <button id="resetBtn" class="small-button">重置</button>
+      </div>
+
+      <section class="section active">
+        <div class="section-head">
+          <p class="eyebrow">综合模块四：工程、声音与能量</p>
+          <h2>用"证据和约束"解综合题</h2>
+          <p>这里补齐 2025 卷里容易被忽略的题：声音、电能耗电量、能量转化、材料选择、测试结果和优化建议。</p>
+        </div>
+        <article class="concept-module">
+          <figure class="generated-visual visual-motion">
+            <img src="../assets/energy-sound-engineering.png" alt="电学声音工程设计考点生成图" />
+            <div class="image-lesson engineering-image-lesson" aria-label="工程能量图注释">
+              <button class="image-hotspot eng-hotspot-kettle" data-index="1" data-eng-note="kettle">电能转热能</button>
+              <button class="image-hotspot eng-hotspot-sound" data-index="2" data-eng-note="sound">声音传播</button>
+              <button class="image-hotspot eng-hotspot-vacuum" data-index="3" data-eng-note="vacuum">真空不传声</button>
+              <button class="image-hotspot eng-hotspot-rover" data-index="4" data-eng-note="rover">工程测试</button>
+            </div>
+            <div id="engineeringImageNote" class="image-note">
+              读图顺序：1 电能转热能，2 声音传播，3 真空不传声，4 工程测试。
+            </div>
+            <figcaption><strong>看图抓考点：</strong>电热水壶是电能转热能；声音不能在真空中传播；工程优化要针对不达标项。</figcaption>
+          </figure>
+          <div class="concept-board">
+            <h3>工程能量考点卡</h3>
+            <div class="point-wall">
+              <div class="point-card"><span class="exam-tag">能量转化</span><strong>电热水壶：电能 → 热能</strong><p>充电是电能转化学能，光合作用是光能转化学能。</p></div>
+              <div class="point-card"><span class="exam-tag">声音</span><strong>声音有能量，但真空不能传声</strong><p>声音由振动产生，传播需要介质。</p></div>
+              <div class="point-card"><span class="exam-tag">耗电量</span><strong>看功率 × 使用时间</strong><p>功率大但用得短，不一定最耗电。</p></div>
+              <div class="point-card"><span class="exam-tag">工程设计</span><strong>强韧、轻量、成本、测试达标</strong><p>优化建议必须对准失败项目。</p></div>
+            </div>
+          </div>
+        </article>
+        <div class="engineering-lab">
+          <div class="sound-demo">
+            <button id="soundToggle" class="primary-action">播放声音传播</button>
+            <div class="speaker">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="vacuum-wall">真空</div>
+            <p id="soundFeedback" class="hint-line">空气中能传播，真空中不能传播。</p>
+          </div>
+          <div class="rover-test">
+            <div class="test-head">
+              <h3>工程测试台</h3>
+              <span id="testBadge" class="test-badge">选择一项测试</span>
+            </div>
+            <p class="hint-line">会考思路：先看测试是否达标，再对"不达标项"提出改进。</p>
+            <div class="test-track">
+              <span class="track-label start">起点</span>
+              <span class="track-label finish">终点</span>
+              <span id="trackObstacle" class="track-obstacle"></span>
+              <span id="trackSlope" class="track-slope"></span>
+              <span id="roverDot"></span>
+            </div>
+            <div class="heat-switcher">
+              <button class="rover-btn" data-test="slope">爬坡</button>
+              <button class="rover-btn" data-test="obstacle">越障</button>
+              <button class="rover-btn" data-test="straight">走直线</button>
+            </div>
+            <div class="test-readout">
+              <div><span class="readout-label">测试结果</span><strong id="testResult">等待测试</strong></div>
+              <div><span class="readout-label">优化方向</span><strong id="testFix">先选择项目</strong></div>
+            </div>
+            <div id="roverFeedback" class="inference-box">选择测试项目，车会跑一遍；看它哪里不达标，再学习怎么写优化建议。</div>
+          </div>
+        </div>
+        <div id="engineeringQuiz" class="quiz-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../common.js"></script>
+  <script src="../pages.js"></script>
+  <script>setupNavigation(); setupReset(); setupEngineeringLab(); renderQuiz("engineeringQuiz", engineeringQuestions, 4); updateScore();</script>
+</body>
+</html>

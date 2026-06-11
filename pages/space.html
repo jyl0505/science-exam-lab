@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>天文航天 - 科学会考互动答题实验室</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="side-nav" aria-label="答题章节">
+      <div class="brand-mark"><span class="brand-dot"></span><div><strong>科学会考</strong><small>互动答题实验室</small></div></div>
+      <a class="nav-item" href="../index.html">任务总览</a>
+      <a class="nav-item" href="lab-rules.html">实验操作</a>
+      <a class="nav-item" href="microscope.html">显微镜</a>
+      <a class="nav-item" href="photosynthesis.html">光合作用</a>
+      <a class="nav-item" href="concepts.html">核心概念</a>
+      <a class="nav-item" href="human.html">人体健康</a>
+      <a class="nav-item active" href="space.html">天文航天</a>
+      <a class="nav-item" href="carbon.html">能源环境</a>
+      <a class="nav-item" href="engineering.html">工程能量</a>
+      <a class="nav-item" href="mistakes.html">易错挑战</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="score-strip" aria-live="polite">
+        <div><span class="score-label">实验能量</span><strong id="scoreText">0 / 100</strong></div>
+        <div class="progress-track"><div id="scoreBar" class="progress-bar"></div></div>
+        <button id="resetBtn" class="small-button">重置</button>
+      </div>
+
+      <section class="section active">
+        <div class="section-head">
+          <p class="eyebrow">综合模块二：天文航天</p>
+          <h2>太阳系、火星和火星车一起复习</h2>
+          <p>会考喜欢把天文知识和工程系统放在同一道综合题里：先读行星数据，再判断火星车模块功能。</p>
+        </div>
+        <article class="concept-module">
+          <figure class="generated-visual visual-motion">
+            <img src="../assets/space-mars-rover.png" alt="太阳系与火星车考点生成图" />
+            <div class="image-lesson space-image-lesson" aria-label="天文航天图注释">
+              <button class="image-hotspot space-hotspot-sun" data-index="1" data-space-note="sun">太阳=恒星</button>
+              <button class="image-hotspot space-hotspot-earth" data-index="2" data-space-note="earth">地球第3</button>
+              <button class="image-hotspot space-hotspot-mars" data-index="3" data-space-note="mars">火星第4</button>
+              <button class="image-hotspot space-hotspot-rover" data-index="4" data-space-note="rover">火星车</button>
+            </div>
+            <div id="spaceImageNote" class="image-note">
+              读图顺序：1 太阳是恒星，2 地球第 3，3 火星第 4，4 火星车模块。
+            </div>
+            <figcaption><strong>看图抓考点：</strong>太阳是恒星；地球第 3，火星第 4；太阳能电池把光能转化为电能。</figcaption>
+          </figure>
+          <div class="concept-board">
+            <h3>天文航天考点卡</h3>
+            <div class="point-wall">
+              <div class="point-card"><span class="exam-tag">太阳系</span><strong>水金地火木土天海</strong><p>地球第 3，火星第 4，火星在地球外侧。</p></div>
+              <div class="point-card"><span class="exam-tag">天文单位</span><strong>地球到太阳的平均距离</strong><p>别和"光年"混，光年是光一年走过的距离。</p></div>
+              <div class="point-card"><span class="exam-tag">火星条件</span><strong>看数据比较，不靠想象</strong><p>自转周期、温度等越接近地球，越适合讨论生命可能。</p></div>
+              <div class="point-card"><span class="exam-tag">火星车</span><strong>太阳能板供电，控制器像大脑</strong><p>传感器收信息，控制器发指令，电机让车运动。</p></div>
+            </div>
+          </div>
+        </article>
+        <div class="orbit-trainer">
+          <div class="orbit-brief">
+            <span class="exam-tag">互动目标</span>
+            <h3>把"水金地火木土天海"放进脑子里</h3>
+            <p>会考不要求背复杂天文学，最常问：太阳是不是恒星、地球第几、火星第几、1 个天文单位是什么。</p>
+            <div class="orbit-formula">
+              <strong>口诀</strong>
+              <span>水 金 地 火 木 土 天 海</span>
+            </div>
+          </div>
+          <div class="orbit-stage" aria-label="太阳系顺序互动轨道">
+            <div class="sun-node"><span>太阳</span><small>恒星</small></div>
+            <div class="orbit-line"></div>
+            <div class="planet-row" id="planetRow"></div>
+          </div>
+          <div id="spaceExplain" class="inference-box orbit-result">
+            <strong>先点"地球"或"火星"：</strong>重点记住地球第 3、火星第 4。点其它行星可以顺着口诀复习。
+          </div>
+        </div>
+        <div id="spaceQuiz" class="quiz-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../common.js"></script>
+  <script src="../pages.js"></script>
+  <script>setupNavigation(); setupReset(); setupPlanets(); renderQuiz("spaceQuiz", spaceQuestions, 4); setupSpaceImageNotes(); updateScore();</script>
+</body>
+</html>

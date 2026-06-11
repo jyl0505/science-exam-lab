@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>人体健康 - 科学会考互动答题实验室</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="side-nav" aria-label="答题章节">
+      <div class="brand-mark"><span class="brand-dot"></span><div><strong>科学会考</strong><small>互动答题实验室</small></div></div>
+      <a class="nav-item" href="../index.html">任务总览</a>
+      <a class="nav-item" href="lab-rules.html">实验操作</a>
+      <a class="nav-item" href="microscope.html">显微镜</a>
+      <a class="nav-item" href="photosynthesis.html">光合作用</a>
+      <a class="nav-item" href="concepts.html">核心概念</a>
+      <a class="nav-item active" href="human.html">人体健康</a>
+      <a class="nav-item" href="space.html">天文航天</a>
+      <a class="nav-item" href="carbon.html">能源环境</a>
+      <a class="nav-item" href="engineering.html">工程能量</a>
+      <a class="nav-item" href="mistakes.html">易错挑战</a>
+    </aside>
+
+    <main class="content">
+      <div class="score-strip" aria-live="polite">
+        <div><span class="score-label">实验能量</span><strong id="scoreText">0 / 100</strong></div>
+        <div class="progress-track"><div id="scoreBar" class="progress-bar"></div></div>
+        <button id="resetBtn" class="small-button">重置</button>
+      </div>
+
+      <section class="section active">
+        <div class="section-head">
+          <p class="eyebrow">综合模块一：人体健康</p>
+          <h2>一个知识点一张卡：结构对应功能</h2>
+          <p>2025 卷考到小肠绒毛、眼球结构、营养检测、生殖发育。这里按"看图记一句话，再做题"的节奏来学。</p>
+        </div>
+        <article class="concept-module">
+          <figure class="generated-visual visual-motion">
+            <img src="../assets/human-health-systems.png" alt="人体健康系统考点生成图" />
+            <div class="image-lesson human-image-lesson" aria-label="人体健康图注释">
+              <button class="image-hotspot human-hotspot-villi" data-index="1" data-human-note="villi">小肠吸收</button>
+              <button class="image-hotspot human-hotspot-eye" data-index="2" data-human-note="eye">眼球结构</button>
+              <button class="image-hotspot human-hotspot-food" data-index="3" data-human-note="food">营养检测</button>
+              <button class="image-hotspot human-hotspot-life" data-index="4" data-human-note="life">新生命起点</button>
+            </div>
+            <div id="humanImageNote" class="image-note">
+              读图顺序：1 小肠吸收，2 眼球结构，3 营养检测，4 新生命起点。
+            </div>
+            <figcaption><strong>六年级友好图：</strong>用学习卡片表示小肠绒毛、眼球、营养和生殖发育，关键中文放在网页层。</figcaption>
+          </figure>
+          <div class="concept-board">
+            <h3>人体健康考点卡</h3>
+            <div class="point-wall">
+              <div class="point-card">
+                <span class="exam-tag">小肠绒毛</span>
+                <strong>面积大、壁很薄，所以吸收快</strong>
+                <p>会考常问：绒毛多有什么用？绒毛壁为什么薄？</p>
+              </div>
+              <div class="point-card">
+                <span class="exam-tag">眼球结构</span>
+                <strong>视网膜接收光，虹膜调瞳孔</strong>
+                <p>先分清：瞳孔是孔，虹膜控制孔，视网膜接收光。</p>
+              </div>
+              <div class="point-card">
+                <span class="exam-tag">营养检测</span>
+                <strong>蛋白质：氢氧化钠 + 硫酸铜</strong>
+                <p>淀粉才用碘液，二氧化碳才用澄清石灰水。</p>
+              </div>
+              <div class="point-card">
+                <span class="exam-tag">生殖发育</span>
+                <strong>新生命起点是受精卵</strong>
+                <p>胎儿通过脐带与胎盘相连，获得氧气和营养。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <div class="motion-card human-motion">
+          <div class="villi-track"><span></span><span></span><span></span><span></span></div>
+          <div class="eye-ray"></div>
+          <div class="growth-dots"><i></i><i></i><i></i><i></i></div>
+          <div class="motion-copy"><strong>动态记忆</strong><p>营养小球进入绒毛血管，光线落到视网膜，新生命从受精卵开始发育。</p></div>
+        </div>
+        <div id="humanQuiz" class="quiz-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../common.js"></script>
+  <script src="../pages.js"></script>
+  <script>setupNavigation(); setupReset(); renderQuiz("humanQuiz", humanQuestions, 4); setupHumanImageNotes(); updateScore();</script>
+</body>
+</html>

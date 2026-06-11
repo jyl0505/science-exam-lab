@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>光合作用 - 科学会考互动答题实验室</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="side-nav" aria-label="答题章节">
+      <div class="brand-mark">
+        <span class="brand-dot"></span>
+        <div>
+          <strong>科学会考</strong>
+          <small>互动答题实验室</small>
+        </div>
+      </div>
+      <a class="nav-item" href="../index.html">任务总览</a>
+      <a class="nav-item" href="lab-rules.html">实验操作</a>
+      <a class="nav-item" href="microscope.html">显微镜</a>
+      <a class="nav-item active" href="photosynthesis.html">光合作用</a>
+      <a class="nav-item" href="concepts.html">核心概念</a>
+      <a class="nav-item" href="human.html">人体健康</a>
+      <a class="nav-item" href="space.html">天文航天</a>
+      <a class="nav-item" href="carbon.html">能源环境</a>
+      <a class="nav-item" href="engineering.html">工程能量</a>
+      <a class="nav-item" href="mistakes.html">易错挑战</a>
+    </aside>
+
+    <main class="content">
+      <div class="score-strip" aria-live="polite">
+        <div>
+          <span class="score-label">实验能量</span>
+          <strong id="scoreText">0 / 100</strong>
+        </div>
+        <div class="progress-track">
+          <div id="scoreBar" class="progress-bar"></div>
+        </div>
+        <button id="resetBtn" class="small-button">重置</button>
+      </div>
+
+      <section class="section active">
+        <div class="section-head">
+          <p class="eyebrow">重点三：光合作用实验大题</p>
+          <h2>按"暗、光、摘、脱、漂、碘、观"跑一遍实验</h2>
+          <p>这是必拿分大题：顺序、目的、变量、结论都要会写。</p>
+        </div>
+        <div class="photo-lab">
+          <div class="plant-scene">
+            <div id="leaf" class="leaf">
+              <span class="leaf-vein"></span>
+            </div>
+            <div class="lamp"></div>
+            <div id="iodineDrop" class="iodine-drop"></div>
+          </div>
+          <div>
+            <h3>实验步骤排序</h3>
+            <p class="hint-line">点击正确的下一步。每步答对，叶片会发生变化。</p>
+            <div id="photoSteps" class="step-options"></div>
+            <div id="photoFeedback" class="feedback-box">等待你开始实验。</div>
+          </div>
+        </div>
+        <div class="variable-zone">
+          <h3>变量判断训练</h3>
+          <div id="variableCards" class="variable-grid"></div>
+        </div>
+        <div class="geranium-lab">
+          <div class="section-head compact-head">
+            <p class="eyebrow">重点实验：银边天竺葵</p>
+            <h2>看懂"叶绿素、光、淀粉"三者关系</h2>
+            <p>这类题经常考：银边没有叶绿素，遮光没有光照，滴碘液后只有"有叶绿素且见光"的部分变蓝。</p>
+          </div>
+          <figure class="generated-visual visual-focus">
+            <img src="../assets/geranium-experiment-full.png" alt="银边天竺葵光合作用实验完整流程生成图" />
+            <figcaption>
+              <strong>一张图背下来：</strong>暗处理消耗原有淀粉；遮光验证光；银边验证叶绿素；隔水脱色防酒精燃烧；碘液检验淀粉。
+            </figcaption>
+          </figure>
+          <div class="cinema-strip" aria-label="银边天竺葵实验镜头">
+            <button class="frame-chip active" data-frame="intro">镜头 1 认植物</button>
+            <button class="frame-chip" data-frame="control">镜头 2 找对照</button>
+            <button class="frame-chip" data-frame="iodine">镜头 3 看现象</button>
+            <button class="frame-chip" data-frame="answer">镜头 4 写答案</button>
+          </div>
+          <div class="geranium-grid">
+            <div class="geranium-stage">
+              <div class="status-tags">
+                <span id="darkStatus">未暗处理</span>
+                <span id="lightStatus">未光照</span>
+                <span id="iodineStatus">未滴碘</span>
+              </div>
+              <div id="geraniumLeaf" class="geranium-leaf" aria-label="银边天竺葵叶片示意图">
+                <canvas id="starchCanvas" width="720" height="420" aria-hidden="true"></canvas>
+                <span class="sun-beam beam-one"></span>
+                <span class="sun-beam beam-two"></span>
+                <span class="iodine-pipette"></span>
+                <span class="leaf-edge edge-left">银边</span>
+                <span class="leaf-center">绿色部分</span>
+                <span class="leaf-edge edge-right">银边</span>
+                <span id="blackCard" class="black-card">遮光</span>
+                <span class="callout callout-chlorophyll">叶绿素工厂</span>
+                <span class="callout callout-starch">淀粉出现</span>
+              </div>
+              <div class="legend-row">
+                <span><i class="legend green"></i> 有叶绿素</span>
+                <span><i class="legend pale"></i> 无叶绿素</span>
+                <span><i class="legend black"></i> 遮光</span>
+                <span><i class="legend blue"></i> 遇碘变蓝</span>
+              </div>
+              <div class="experiment-controls">
+                <button id="darkBtn">1 暗处理</button>
+                <button id="lightBtn">2 光照</button>
+                <button id="iodineBtn">3 滴碘观察</button>
+                <button id="playGeranium">播放实验</button>
+                <button id="geraniumReset">重来</button>
+              </div>
+              <div class="timeline-track" aria-label="实验动画时间轴">
+                <span id="timelineFill"></span>
+              </div>
+            </div>
+            <div class="geranium-board">
+              <h3>实验结论推理板</h3>
+              <div id="geraniumInference" class="inference-box">
+                先按左侧按钮完成实验，再回答下面问题。
+              </div>
+              <div class="answer-template">
+                <div class="template-head">
+                  <strong>标准答案句式</strong>
+                  <small>不是手填题。先按左边步骤做实验，这里会一步步补全。</small>
+                </div>
+                <div class="template-slots" aria-label="光合作用实验标准答案句式">
+                  <div class="slot-row">
+                    <span class="slot-label">变量</span>
+                    <p>甲乙形成对照，变量是 <span id="templateVariable" class="answer-slot is-empty">等待实验</span>；其他条件相同。</p>
+                  </div>
+                  <div class="slot-row">
+                    <span class="slot-label">现象</span>
+                    <p><span id="templatePhenomenon" class="answer-slot is-empty">等待观察</span> 变蓝，说明有淀粉生成。</p>
+                  </div>
+                  <div class="slot-row">
+                    <span class="slot-label">结论</span>
+                    <p><span id="templateConclusion" class="answer-slot is-empty">等待结论</span></p>
+                  </div>
+                </div>
+              </div>
+              <div id="geraniumQuiz" class="quiz-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../common.js"></script>
+  <script src="../pages.js"></script>
+  <script>setupNavigation(); setupReset(); renderPhotoSteps(); renderVariables(); setupGeraniumLab(); updateScore();</script>
+</body>
+</html>

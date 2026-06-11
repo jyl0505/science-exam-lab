@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>能源环境 - 科学会考互动答题实验室</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="side-nav" aria-label="答题章节">
+      <div class="brand-mark"><span class="brand-dot"></span><div><strong>科学会考</strong><small>互动答题实验室</small></div></div>
+      <a class="nav-item" href="../index.html">任务总览</a>
+      <a class="nav-item" href="lab-rules.html">实验操作</a>
+      <a class="nav-item" href="microscope.html">显微镜</a>
+      <a class="nav-item" href="photosynthesis.html">光合作用</a>
+      <a class="nav-item" href="concepts.html">核心概念</a>
+      <a class="nav-item" href="human.html">人体健康</a>
+      <a class="nav-item" href="space.html">天文航天</a>
+      <a class="nav-item active" href="carbon.html">能源环境</a>
+      <a class="nav-item" href="engineering.html">工程能量</a>
+      <a class="nav-item" href="mistakes.html">易错挑战</a>
+    </aside>
+    <main class="content">
+      <div class="score-strip" aria-live="polite">
+        <div><span class="score-label">实验能量</span><strong id="scoreText">0 / 100</strong></div>
+        <div class="progress-track"><div id="scoreBar" class="progress-bar"></div></div>
+        <button id="resetBtn" class="small-button">重置</button>
+      </div>
+
+      <section class="section active">
+        <div class="section-head">
+          <p class="eyebrow">综合模块三：能源环境</p>
+          <h2>看懂碳达峰、碳中和和能源结构图</h2>
+          <p>这类题通常文字多、图表多，但答案很稳：抓趋势、分清化石能源和新能源，再写生活建议。</p>
+        </div>
+        <article class="concept-module">
+          <figure class="generated-visual visual-motion">
+            <img src="../assets/carbon-energy-transition.png" alt="能源结构与碳中和考点生成图" />
+            <div class="image-lesson carbon-image-lesson" aria-label="能源图注释">
+              <button class="image-hotspot hotspot-fossil" data-index="1" data-carbon-note="fossil">化石能源</button>
+              <button class="image-hotspot hotspot-curve" data-index="2" data-carbon-note="curve">排放曲线</button>
+              <button class="image-hotspot hotspot-clean" data-index="3" data-carbon-note="clean">清洁能源</button>
+            </div>
+            <div id="carbonImageNote" class="image-note">
+              读图顺序：1 左边是化石能源，2 中间看排放趋势，3 右边是清洁能源。
+            </div>
+            <figcaption><strong>看图抓考点：</strong>化石能源排放二氧化碳；非化石能源占比上升，有利于碳中和。</figcaption>
+          </figure>
+          <div class="concept-board">
+            <h3>能源环境考点卡</h3>
+            <div class="point-wall">
+              <div class="point-card"><span class="exam-tag">碳达峰</span><strong>先到最高点，再慢慢降</strong><p>看到曲线题，先找峰值和趋势。</p></div>
+              <div class="point-card"><span class="exam-tag">碳中和</span><strong>排放和吸收抵消，相对零排放</strong><p>不是完全不用能源，而是减排加吸收。</p></div>
+              <div class="point-card"><span class="exam-tag">能源分类</span><strong>煤、石油、天然气是化石能源</strong><p>风能、太阳能、水能更清洁。</p></div>
+              <div class="point-card"><span class="exam-tag">信息来源</span><strong>官网比自媒体更可靠</strong><p>研究能源问题，优先看国家机构或权威数据。</p></div>
+            </div>
+          </div>
+        </article>
+        <div class="carbon-lab">
+          <div class="carbon-curve" aria-label="碳达峰到碳中和曲线">
+            <div class="curve-title">
+              <strong>读图三步</strong>
+              <span>高排放 → 到峰值 → 慢慢降到相对零排放</span>
+            </div>
+            <span class="curve-line"></span>
+            <span class="curve-step step-now">现在：排放还高</span>
+            <span class="peak-dot">达峰</span>
+            <span class="zero-dot">中和</span>
+            <div class="curve-caption">
+              <p><strong>达峰：</strong>二氧化碳排放量到最高点后不再继续增长。</p>
+              <p><strong>中和：</strong>排出去的二氧化碳，被植树、技术等方式抵消，接近"净零"。</p>
+            </div>
+          </div>
+          <div class="energy-sorter">
+            <h3>能源分类快点</h3>
+            <div id="energyChips" class="answer-row"></div>
+            <div id="energyFeedback" class="feedback-box">点击能源，看它属于哪一类。</div>
+          </div>
+        </div>
+        <div id="carbonQuiz" class="quiz-list"></div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../common.js"></script>
+  <script src="../pages.js"></script>
+  <script>setupNavigation(); setupReset(); setupEnergySorter(); setupCarbonImageNotes(); renderQuiz("carbonQuiz", carbonQuestions, 4); updateScore();</script>
+</body>
+</html>

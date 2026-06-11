@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>显微镜 - 科学会考互动答题实验室</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="side-nav" aria-label="答题章节">
+        <div class="brand-mark">
+          <span class="brand-dot"></span>
+          <div>
+            <strong>科学会考</strong>
+            <small>互动答题实验室</small>
+          </div>
+        </div>
+        <a class="nav-item" href="../index.html">任务总览</a>
+        <a class="nav-item" href="lab-rules.html">实验操作</a>
+        <a class="nav-item active" href="microscope.html">显微镜</a>
+        <a class="nav-item" href="photosynthesis.html">光合作用</a>
+        <a class="nav-item" href="concepts.html">核心概念</a>
+        <a class="nav-item" href="human.html">人体健康</a>
+        <a class="nav-item" href="space.html">天文航天</a>
+        <a class="nav-item" href="carbon.html">能源环境</a>
+        <a class="nav-item" href="engineering.html">工程能量</a>
+        <a class="nav-item" href="mistakes.html">易错挑战</a>
+      </aside>
+
+      <main>
+        <section class="section active">
+          <div class="section-head">
+            <p class="eyebrow">重点二：显微镜 3 大考点</p>
+            <h2>把物像调到中央，再调清楚</h2>
+            <p>显微镜题最容易送分：倍数相乘、物像同向移动、先粗后细。</p>
+          </div>
+          <figure class="generated-visual">
+            <img src="../assets/microscope-exam-points.png" alt="显微镜三大考点生成图" />
+            <figcaption>
+              <strong>看图抓考点：</strong>目镜 × 物镜、物像在哪玻片往哪移、先粗准焦再细准焦。
+            </figcaption>
+          </figure>
+          <div class="microscope-layout">
+            <div class="interactive-panel">
+              <h3>放大倍数计算</h3>
+              <div id="lensQuiz" class="lens-quiz"></div>
+            </div>
+            <div class="interactive-panel scope-game">
+              <h3>物像移动小实验</h3>
+              <div class="slide-field">
+                <div id="specimen" class="specimen"></div>
+                <div class="crosshair"></div>
+              </div>
+              <p id="movePrompt" class="hint-line">物像在右上角，玻片应该往哪里移？</p>
+              <div class="move-pad">
+                <button data-move="left-up">左上</button>
+                <button data-move="up">上</button>
+                <button data-move="right-up">右上</button>
+                <button data-move="left">左</button>
+                <button data-move="center">中央</button>
+                <button data-move="right">右</button>
+                <button data-move="left-down">左下</button>
+                <button data-move="down">下</button>
+                <button data-move="right-down">右下</button>
+              </div>
+            </div>
+            <div class="interactive-panel">
+              <h3>调焦顺序</h3>
+              <div id="focusSteps" class="step-stack"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="score-strip" aria-live="polite">
+      <div>
+        <span class="score-label">实验能量</span>
+        <strong id="scoreText">0 / 100</strong>
+      </div>
+      <div class="progress-track">
+        <div id="scoreBar" class="progress-bar"></div>
+      </div>
+      <button id="resetBtn" class="small-button">重置</button>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="../common.js"></script>
+    <script src="../pages.js"></script>
+    <script>setupNavigation(); setupReset(); renderFocus(); setupMovePad(); updateScore();</script>
+  </body>
+</html>
